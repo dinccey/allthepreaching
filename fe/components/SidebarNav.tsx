@@ -8,7 +8,6 @@ import { useRouter } from 'next/router';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import config from '@/config';
 import { useSidebarState } from '@/contexts/SidebarContext';
-import UnifiedSearchBar from './UnifiedSearchBar';
 import ThemeToggle from './ThemeToggle';
 
 interface NavItem {
@@ -239,13 +238,14 @@ export default function SidebarNav() {
     const [drawerVisible, setDrawerVisible] = useState(drawerOpen);
     const closeRef = useRef<HTMLButtonElement>(null);
 
-    // Keep the drawer mounted through its exit transition: mount + next-frame
-    // flip in, play the exit on close, unmount once it is off-screen.
+    // Keep the drawer mounted through its exit transition. Enter is a
+    // keyframe animation (plays on mount, no prior paint needed); exit is a
+    // transform transition played while still mounted, then unmount.
     useEffect(() => {
         if (drawerOpen) {
             setDrawerMounted(true);
-            const frame = requestAnimationFrame(() => setDrawerVisible(true));
-            return () => cancelAnimationFrame(frame);
+            setDrawerVisible(true);
+            return;
         }
         setDrawerVisible(false);
         const timer = window.setTimeout(() => setDrawerMounted(false), 220);
@@ -285,15 +285,19 @@ export default function SidebarNav() {
                 <div className="lg:hidden fixed inset-0 z-[60]">
                     <button
                         type="button"
-                        className={`absolute inset-0 bg-black/60 transition-opacity duration-200 ease-out motion-reduce:transition-none ${
-                            drawerVisible ? 'opacity-100' : 'opacity-0'
+                        className={`absolute inset-0 bg-black/60 ${
+                            drawerVisible
+                                ? 'opacity-100 motion-safe:animate-[atp-fade-in_200ms_ease-out]'
+                                : 'opacity-0 transition-opacity duration-200 ease-out motion-reduce:transition-none'
                         }`}
                         aria-label="Close menu"
                         onClick={closeDrawer}
                     />
                     <div
-                        className={`absolute left-0 top-0 bottom-0 w-72 flex flex-col bg-scheme-e-bg p-4 shadow-2xl transition-transform duration-200 ease-out motion-reduce:transition-none ${
-                            drawerVisible ? 'translate-x-0' : '-translate-x-full'
+                        className={`absolute left-0 top-0 bottom-0 w-72 flex flex-col bg-scheme-e-bg p-4 shadow-2xl ${
+                            drawerVisible
+                                ? 'translate-x-0 motion-safe:animate-[atp-drawer-in_200ms_ease-out]'
+                                : '-translate-x-full transition-transform duration-200 ease-out motion-reduce:transition-none'
                         }`}
                         role="dialog"
                         aria-modal="true"
@@ -314,9 +318,6 @@ export default function SidebarNav() {
                                     <path d="M6 6l12 12M18 6L6 18" />
                                 </svg>
                             </button>
-                        </div>
-                        <div className="mb-4 shrink-0">
-                            <UnifiedSearchBar compact />
                         </div>
                         <div className="flex-1 overflow-y-auto">
                             <NavLinks expanded onNavigate={closeDrawer} />

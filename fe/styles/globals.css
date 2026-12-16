@@ -630,6 +630,18 @@
         }
     }
 
+    /* Drawer enter: keyframes (not a transition) so the slide plays on mount,
+       when no prior painted frame exists to transition from. */
+    @keyframes atp-drawer-in {
+        from {
+            transform: translateX(-100%);
+        }
+
+        to {
+            transform: translateX(0);
+        }
+    }
+
     select.styled-select {
         @apply bg-scheme-c-bg/60 text-scheme-c-text;
     }
