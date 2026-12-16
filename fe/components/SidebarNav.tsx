@@ -9,6 +9,7 @@ import { useEffect, type ReactNode } from 'react';
 import config from '@/config';
 import { useSidebarState } from '@/contexts/SidebarContext';
 import UnifiedSearchBar from './UnifiedSearchBar';
+import ThemeToggle from './ThemeToggle';
 
 interface NavItem {
     href: string;
@@ -171,7 +172,7 @@ function NavLinks({
                                 router.asPath,
                             );
                             const activeClass = isActive
-                                ? 'text-primary bg-scheme-b-bg/60'
+                                ? 'text-primary'
                                 : 'text-scheme-e-text/80 hover:text-primary hover:bg-scheme-b-bg/40';
                             const linkInner = (
                                 <>
@@ -260,7 +261,7 @@ export default function SidebarNav() {
 
             {/* Mobile drawer */}
             {drawerOpen && (
-                <div className="lg:hidden fixed inset-0 z-50">
+                <div className="lg:hidden fixed inset-0 z-[60]">
                     <button
                         type="button"
                         className="absolute inset-0 bg-black/60"
@@ -268,12 +269,12 @@ export default function SidebarNav() {
                         onClick={closeDrawer}
                     />
                     <div
-                        className="absolute left-0 top-0 bottom-0 w-72 overflow-y-auto bg-scheme-e-bg p-4 shadow-2xl"
+                        className="absolute left-0 top-0 bottom-0 w-72 flex flex-col bg-scheme-e-bg p-4 shadow-2xl"
                         role="dialog"
                         aria-modal="true"
                         aria-label="Menu"
                     >
-                        <div className="mb-2 flex justify-end">
+                        <div className="mb-2 flex justify-end shrink-0">
                             <button
                                 type="button"
                                 onClick={closeDrawer}
@@ -288,10 +289,17 @@ export default function SidebarNav() {
                                 </svg>
                             </button>
                         </div>
-                        <div className="mb-4">
+                        <div className="mb-4 shrink-0">
                             <UnifiedSearchBar compact />
                         </div>
-                        <NavLinks expanded onNavigate={closeDrawer} />
+                        <div className="flex-1 overflow-y-auto">
+                            <NavLinks expanded onNavigate={closeDrawer} />
+                        </div>
+                        {/* Theme control lives at the bottom of the menu */}
+                        <div className="shrink-0 mt-3 border-t border-secondary-dark/30 pt-3 flex items-center justify-between">
+                            <span className="text-sm font-medium text-scheme-e-text/70">Theme</span>
+                            <ThemeToggle />
+                        </div>
                     </div>
                 </div>
             )}

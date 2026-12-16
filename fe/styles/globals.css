@@ -385,23 +385,54 @@
         background-color: #ffffff;
     }
 
-    .light [class*="bg-scheme-a-bg/"] {
+    /* Light-mode remap for opacity utilities. The static rules match plain
+       utility tokens only (start of the class list, or after a space); the old
+       [class*="bg-scheme-x-bg/"] form also matched hover:bg-scheme-x-bg/.., so
+       every hover-only element (sidebar icons, filter chips) carried a
+       permanent beige chip in light mode. Variant-prefixed tokens are remapped
+       only while actually hovered. */
+    .light [class^="bg-scheme-a-bg/"],
+    .light [class*=" bg-scheme-a-bg/"] {
         background-color: rgba(255, 255, 255, 0.92);
     }
 
-    .light [class*="bg-scheme-b-bg/"] {
+    .light [class*=":bg-scheme-a-bg/"]:hover {
+        background-color: rgba(255, 255, 255, 0.92);
+    }
+
+    .light [class^="bg-scheme-b-bg/"],
+    .light [class*=" bg-scheme-b-bg/"] {
         background-color: rgba(245, 237, 230, 0.92);
     }
 
-    .light [class*="bg-scheme-c-bg/"] {
+    .light [class*=":bg-scheme-b-bg/"]:hover {
+        background-color: rgba(245, 237, 230, 0.92);
+    }
+
+    .light [class^="bg-scheme-c-bg/"],
+    .light [class*=" bg-scheme-c-bg/"] {
         background-color: rgba(250, 247, 244, 0.92);
     }
 
-    .light [class*="bg-scheme-d-bg/"] {
+    .light [class*=":bg-scheme-c-bg/"]:hover {
+        background-color: rgba(250, 247, 244, 0.92);
+    }
+
+    .light [class^="bg-scheme-d-bg/"],
+    .light [class*=" bg-scheme-d-bg/"] {
         background-color: rgba(240, 230, 218, 0.92);
     }
 
-    .light [class*="bg-scheme-e-bg/"] {
+    .light [class*=":bg-scheme-d-bg/"]:hover {
+        background-color: rgba(240, 230, 218, 0.92);
+    }
+
+    .light [class^="bg-scheme-e-bg/"],
+    .light [class*=" bg-scheme-e-bg/"] {
+        background-color: rgba(255, 255, 255, 0.95);
+    }
+
+    .light [class*=":bg-scheme-e-bg/"]:hover {
         background-color: rgba(255, 255, 255, 0.95);
     }
 

@@ -16,6 +16,8 @@ export type SearchMode = 'videos' | 'subtitles' | 'all';
 interface UnifiedSearchBarProps {
     compact?: boolean;
     className?: string;
+    /** Focus the input when the bar mounts (used by the mobile header field) */
+    autoFocus?: boolean;
 }
 
 const MODES: { value: SearchMode; label: string }[] = [
@@ -24,7 +26,7 @@ const MODES: { value: SearchMode; label: string }[] = [
     { value: 'all',       label: 'All'      },
 ];
 
-export default function UnifiedSearchBar({ compact = false, className = '' }: UnifiedSearchBarProps) {
+export default function UnifiedSearchBar({ compact = false, className = '', autoFocus = false }: UnifiedSearchBarProps) {
     const router = useRouter();
     const inputRef = useRef<HTMLInputElement>(null);
     const infoRef = useRef<HTMLDivElement>(null);
@@ -33,6 +35,11 @@ export default function UnifiedSearchBar({ compact = false, className = '' }: Un
     const [mode, setMode] = useState<SearchMode>('all');
     const [showInfo, setShowInfo] = useState(false);
     const [panelPos, setPanelPos] = useState<{ top: number; right: number }>({ top: 0, right: 0 });
+
+    // Focus on mount when requested (mobile header search)
+    useEffect(() => {
+        if (autoFocus) inputRef.current?.focus();
+    }, [autoFocus]);
 
     // Close info panel on outside click
     const handleDocClick = useCallback((e: MouseEvent) => {
