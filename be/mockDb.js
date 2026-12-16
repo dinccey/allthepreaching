@@ -354,6 +354,9 @@ function mockCategoryRows() {
 class MockDatabase {
     async query(sql, params = []) {
         await new Promise(resolve => setTimeout(resolve, 10));
+        // Callers may pass a {sql, timeout} object (the prod adapter in db.js
+        // normalizes this the same way); the mock only needs the text.
+        if (sql !== null && typeof sql === 'object') sql = sql.sql;
         const sqlLower = sql.toLowerCase();
 
         // /api/categories and /api/categories/:name read the categories table.
