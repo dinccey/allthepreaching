@@ -55,7 +55,7 @@ export default function Footer() {
 
             {/* Footer */}
             <footer className="site-footer border-t border-primary/20">
-                {/* Top section - Back to Top & Email & Theme Toggle */}
+                {/* Top section - Back to Top & Theme Toggle */}
                 <div className="site-footer-top backdrop-blur-md py-4 border-b border-primary/10">
                     <div className="container mx-auto px-4">
                         <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-scheme-e-text text-center">
@@ -65,13 +65,6 @@ export default function Footer() {
                             >
                                 Back <span className="highlight">To Top</span>
                             </button>
-                            <span className="hidden md:inline">|</span>
-                            <a
-                                href="mailto:admin@allthepreaching.com"
-                                className="hover:text-primary transition-colors duration-300"
-                            >
-                                email us <span className="highlight">admin@allthepreaching.com</span>
-                            </a>
                             <span className="hidden md:inline">|</span>
                             <div className="flex items-center gap-2">
                                 <span className="text-sm text-scheme-e-text/70">Theme:</span>
