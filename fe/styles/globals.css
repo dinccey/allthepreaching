@@ -125,7 +125,8 @@
         transition: transform 0.2s ease;
     }
 
-    .card:hover .video-title-marquee__text {
+    .card:hover .video-title-marquee__text,
+    .video-card:hover .video-title-marquee__text {
         animation: video-title-scroll 8s linear infinite;
     }
 
@@ -500,7 +501,14 @@
         color: #6b5a4a;
     }
 
-    .light [class*="border-secondary-dark"] {
+    /* Static utilities only: substring match would also hit hover: variants
+       and paint the border before hover (same trap as the bg-scheme remap). */
+    .light [class^="border-secondary-dark"],
+    .light [class*=" border-secondary-dark"] {
+        border-color: #c4ad99;
+    }
+
+    .light [class*=":border-secondary-dark"]:hover {
         border-color: #c4ad99;
     }
 

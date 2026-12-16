@@ -95,7 +95,7 @@ export default function VideoCard({
     };
 
     return (
-        <article className="card card-gradient group h-full flex flex-col py-4">
+        <article className="video-card group relative flex h-full flex-col rounded-xl border border-transparent p-3 transition-colors duration-200 hover:border-secondary-dark/40 hover:bg-scheme-b-bg/40">
             <div
                 role="link"
                 tabIndex={0}
@@ -170,7 +170,7 @@ export default function VideoCard({
             </div>
 
             {(categorySlug || date) && (
-                <div className="mt-0.5 mb-4 flex items-center justify-between gap-2 text-xs text-secondary-light/80">
+                <div className="mt-0.5 mb-1 flex items-center justify-between gap-2 text-xs text-secondary-light/80">
                     {categorySlug ? (
                         <button
                             type="button"

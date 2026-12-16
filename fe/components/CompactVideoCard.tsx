@@ -89,7 +89,7 @@ export default function CompactVideoCard({
     return (
         <Link
             href={`/video/${id}`}
-            className="flex gap-3 rounded-xl border border-secondary-dark/40 bg-scheme-b-bg/40 hover:bg-scheme-b-bg/70 transition-colors p-3"
+            className="flex gap-3 rounded-xl border border-transparent hover:border-secondary-dark/40 hover:bg-scheme-b-bg/40 transition-colors p-3"
         >
             <div className="relative flex-shrink-0 w-32 aspect-video rounded-lg overflow-hidden bg-scheme-c-bg/40">
                 <img
