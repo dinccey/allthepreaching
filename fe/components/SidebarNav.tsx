@@ -31,7 +31,7 @@ const iconProps = {
     strokeWidth: 2,
     strokeLinecap: 'round' as const,
     strokeLinejoin: 'round' as const,
-    className: 'h-5 w-5',
+    className: 'h-6 w-6',
     'aria-hidden': true,
     focusable: false,
 };
@@ -158,7 +158,7 @@ function NavLinks({
             {NAV_SECTIONS.map((section) => (
                 <div key={section.id} className="mb-2 last:mb-0">
                     {expanded && (
-                        <p className="px-3 pb-1 pt-3 text-[11px] font-bold uppercase tracking-wider text-scheme-e-text/50 first:pt-0">
+                        <p className="px-3 pb-1 pt-3 text-xs font-bold uppercase tracking-wider text-scheme-e-text/50 first:pt-0">
                             {section.label}
                         </p>
                     )}
@@ -185,7 +185,7 @@ function NavLinks({
                                     )}
                                 </>
                             );
-                            const baseClass = `flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors ${activeClass} ${
+                            const baseClass = `flex items-center gap-3 rounded-md px-3 py-2.5 text-base font-medium transition-colors ${activeClass} ${
                                 expanded ? '' : 'justify-center px-0'
                             }`;
                             if (item.external) {
