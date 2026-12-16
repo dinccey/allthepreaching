@@ -20,5 +20,12 @@
     },
     "engines": {
         "node": ">=24.0.0"
+    },
+    "overrides": {
+        "jest-config": { "glob": "^14.0.9" },
+        "@jest/reporters": { "glob": "^14.0.9" },
+        "jest-runtime": { "glob": "^14.0.9" },
+        "test-exclude": { ".": "8.0.0", "glob": "^14.0.9", "minimatch": "^11.0.12" },
+        "node-pg-migrate": { "glob": "^14.0.9" }
     }
 }

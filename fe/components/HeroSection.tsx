@@ -1,7 +1,6 @@
 /**
  * HeroSection Component
  * Main landing section with headline and call-to-action links
- * Mimics the old site's home section with modern enhancements
  */
 import Link from 'next/link';
 import config from '@/config';

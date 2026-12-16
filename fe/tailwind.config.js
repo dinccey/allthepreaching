@@ -28,7 +28,7 @@ module.exports = {
                     light: '#a88770',
                     dark: '#72594a',
                 },
-                // Color scheme from old site (dark theme - default)
+                // Color scheme (dark theme - default)
                 scheme: {
                     a: {
                         bg: '#ffffff',

@@ -1,6 +1,5 @@
 /**
  * Homepage
- * Redesigned to match the old site's layout with modern enhancements
  * Features: Hero section, category banners, latest videos grid
  */
 import Head from 'next/head';
@@ -665,15 +664,6 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* Footer Call to Action */}
-            <section className="py-16 bg-scheme-e-bg text-center">
-                <div className="container mx-auto px-4">
-                    <p className="text-scheme-e-text mb-4">Looking for the old site?</p>
-                    <a href="https://legacy.allthepreaching.com" className="text-primary font-bold hover:underline">
-                        Visit legacy.allthepreaching.com
-                    </a>
-                </div>
-            </section>
         </>
     );
 }

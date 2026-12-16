@@ -15,7 +15,7 @@ interface VideoPlayerProps {
     mediaTitle?: string;
     mediaArtist?: string;
     onEnded?: () => void;
-    onTimeUpdate?: (time: number) => void;
+    onTimeUpdate?: (time: number, duration?: number) => void;
     startTime?: number;
     portrait?: boolean;
     tracks?: Array<{
@@ -472,7 +472,13 @@ export default function VideoPlayer({
             player.on('timeupdate', () => {
                 const ct = player.currentTime();
                 if (typeof ct === 'number') {
-                    eventsRef.current.onTimeUpdate?.(ct);
+                    const dur = player.duration();
+                    eventsRef.current.onTimeUpdate?.(
+                        ct,
+                        typeof dur === 'number' && Number.isFinite(dur) && dur > 0
+                            ? dur
+                            : undefined,
+                    );
                 }
             });
             player.on('play', () => requestWakeLock());

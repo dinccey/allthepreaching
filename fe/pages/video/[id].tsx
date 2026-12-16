@@ -9,6 +9,7 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import { useVideo, useRecommendations, useVideoSpeakers } from "@/hooks/useApi";
 import VideoPlayer from "@/components/VideoPlayer";
 import { resolveMediaUrl } from "@/lib/media";
+import { loadHistory, recordOpen, recordProgress } from "@/lib/history";
 import config from "@/config";
 import api from "@/lib/api";
 
@@ -155,35 +156,57 @@ export default function VideoPage() {
         return () => clearTimeout(timer);
     }, [subtitleSearchQuery, video?.id]);
 
-    const handleTimeUpdate = (time: number) => {
+    const durationRef = useRef(0);
+
+    const handleTimeUpdate = (time: number, duration?: number) => {
         setCurrentTime(time);
         currentTimeRef.current = time;
+        if (duration && duration > 0) durationRef.current = duration;
     };
 
-    // Save progress to localStorage every 5 seconds
+    // Record this open in the local watch history. The ref guard keeps
+    // StrictMode's double effect invocation from counting an open twice.
+    const openedRef = useRef<string | null>(null);
+    useEffect(() => {
+        if (!video?.id) return;
+        if (openedRef.current === video.id) return;
+        openedRef.current = video.id;
+        recordOpen({
+            id: video.id,
+            title: video.vid_title || video.name,
+            preacher: video.vid_preacher,
+            thumb: resolveMediaUrl(
+                video.thumbnail_stream_url || video.thumb_url,
+            ),
+            durationSec: video.runtime_minutes
+                ? video.runtime_minutes * 60
+                : undefined,
+        });
+    }, [video?.id]);
+
+    // Save progress to the local watch history every 5 seconds
     useEffect(() => {
         if (!id) return;
+        const videoId = String(id);
 
         const interval = setInterval(() => {
             const value = currentTimeRef.current;
             if (value > 0) {
-                localStorage.setItem(`video_${id}_progress`, value.toString());
+                recordProgress(
+                    videoId,
+                    value,
+                    durationRef.current || undefined,
+                );
             }
         }, 5000);
 
         return () => clearInterval(interval);
     }, [id]);
 
-    // Load saved progress
-    const getSavedProgress = () => {
-        if (id) {
-            const saved = localStorage.getItem(`video_${id}_progress`);
-            return saved ? parseFloat(saved) : 0;
-        }
-        return 0;
-    };
-
-    const savedProgress = useMemo(() => getSavedProgress(), [id]);
+    const savedProgress = useMemo(() => {
+        if (!id) return 0;
+        return loadHistory().entries[String(id)]?.positionSec ?? 0;
+    }, [id]);
     const startAt =
         seekParam && !Number.isNaN(seekParam) ? seekParam : savedProgress;
     const resumeStartTime = resumeTime && resumeTime > 0 ? resumeTime : startAt;

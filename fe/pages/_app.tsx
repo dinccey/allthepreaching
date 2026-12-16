@@ -8,13 +8,27 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
 import { ThemeProvider } from '@/contexts/ThemeContext';
-import Header from '@/components/Header';
+import { SidebarProvider, useSidebarState } from '@/contexts/SidebarContext';
+import TopBar from '@/components/TopBar';
+import SidebarNav from '@/components/SidebarNav';
 import Footer from '@/components/Footer';
 import PwaInstallPrompt from '@/components/PwaInstallPrompt';
 import '@/styles/globals.css';
 
 export default function App({ Component, pageProps }: AppProps) {
+    return (
+        <SidebarProvider>
+            <AppInner Component={Component} pageProps={pageProps} />
+        </SidebarProvider>
+    );
+}
+
+function AppInner({
+    Component,
+    pageProps,
+}: Omit<AppProps, 'router'>) {
     const router = useRouter();
+    const { expanded } = useSidebarState();
 
     useEffect(() => {
         if (typeof window === 'undefined') return;
@@ -61,12 +75,17 @@ export default function App({ Component, pageProps }: AppProps) {
             <ThemeProvider>
                 {/* Main Layout - stable height to prevent shifting */}
                 <div className="flex flex-col min-h-screen-stable">
-                    {/* Header with fixed height reservation */}
-                    <div className="h-12 lg:h-20" aria-hidden="true" />
-                    <Header />
+                    {/* Top bar height reservation */}
+                    <div className="h-14 lg:h-20" aria-hidden="true" />
+                    <TopBar />
+                    <SidebarNav />
 
-                    {/* Main content area - grows to fill space */}
-                    <main className="flex-grow relative">
+                    {/* Main content area - shifts right to clear the sidebar */}
+                    <main
+                        className={`flex-grow relative transition-[margin] duration-150 ${
+                            expanded ? 'lg:ml-60' : 'lg:ml-16'
+                        }`}
+                    >
                         <div key={router.asPath} className="animate-fade-in">
                             <Component {...pageProps} />
                         </div>
@@ -75,7 +94,13 @@ export default function App({ Component, pageProps }: AppProps) {
                     <PwaInstallPrompt />
 
                     {/* Footer */}
-                    <Footer />
+                    <div
+                        className={`transition-[margin] duration-150 ${
+                            expanded ? 'lg:ml-60' : 'lg:ml-16'
+                        }`}
+                    >
+                        <Footer />
+                    </div>
                 </div>
             </ThemeProvider>
         </>

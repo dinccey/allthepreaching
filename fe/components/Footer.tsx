@@ -1,6 +1,5 @@
 /**
  * Footer component
- * Redesigned to match old site's style with back-to-top functionality
  */
 import Link from 'next/link';
 import { useState, useEffect } from 'react';

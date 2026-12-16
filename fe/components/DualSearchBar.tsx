@@ -1,6 +1,6 @@
 /**
  * DualSearchBar Component
- * Two search inputs matching the old site's design
+ * Two search inputs
  * First input: searches categories, preachers, and titles
  * Second input: searches media content
  * Prepared for future unified search with advanced options
@@ -250,7 +250,7 @@ export default function DualSearchBar({ onSearch, className = '' }: DualSearchBa
                     </div>
                 )}
 
-                {/* Search Label (optional, for consistency with old site) */}
+                {/* Search Label (optional) */}
                 {/* <div className="text-primary text-xl md:text-2xl font-bold text-center drop-shadow-md">
                     Search the Archive
                 </div> */}

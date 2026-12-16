@@ -1,7 +1,6 @@
 /**
  * CategoryBanner Component
  * Displays category sections with gradient backgrounds
- * Inspired by the old site's about section banners
  */
 import Link from 'next/link';
 
@@ -80,7 +79,7 @@ export default function CategoryBanner({
 
 /**
  * CategoryBannerGrid Component
- * Grid layout for category banners - matches old site structure
+ * Grid layout for category banners
  */
 interface CategoryBannerGridProps {
     children: React.ReactNode;
