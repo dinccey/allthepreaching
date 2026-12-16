@@ -562,11 +562,6 @@ export default function Home() {
                             <span className="highlight">How you can be 100% sure you're going to Heaven when you die</span>
                         </p>
                     </a>
-                    <a target="_blank" rel="noreferrer" href="http://www.romansrd.com" className="block text-center mt-3">
-                        <h6 className="text-sm md:text-base text-scheme-e-text/80">
-                            New preaching app is out: <span className="highlight">www.romansrd.com</span>
-                        </h6>
-                    </a>
 
                     <p className="mt-8 max-w-5xl mx-auto text-base md:text-lg leading-relaxed text-scheme-e-text/80">
                         By following the Bible way to Heaven, we can be ONE HUNDRED PERCENT SURE, that when we die we are going to be with the Lord in Heaven. This is salvation by faith through grace alone, which is ETERNAL, and can never be lost. Salvation is the free gift from God to all men who believe on Jesus for their salvation. Jesus paid for our sins on the cross, died, and was resurrected, so that anyone who believes on him will have everlasting life. (Ephesians 2:8, John 3:16, 1 John 5:13, Romans 3:23)
