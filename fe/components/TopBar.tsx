@@ -7,7 +7,7 @@
  */
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import UnifiedSearchBar from './UnifiedSearchBar';
 import ThemeToggle from './ThemeToggle';
 import { useSidebarState } from '@/contexts/SidebarContext';
@@ -15,40 +15,70 @@ import { useSidebarState } from '@/contexts/SidebarContext';
 export default function TopBar() {
     const { expanded, toggleExpanded, openDrawer } = useSidebarState();
     const router = useRouter();
-    const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+    const [mobileSearchMounted, setMobileSearchMounted] = useState(false);
+    const [mobileSearchVisible, setMobileSearchVisible] = useState(false);
+    const searchIconRef = useRef<HTMLButtonElement>(null);
+    const restoreSearchFocusRef = useRef(false);
+
+    // Mount first, then flip visible on the next frame so the open
+    // transition runs; closing plays the exit before unmounting.
+    const openSearch = () => {
+        restoreSearchFocusRef.current = true;
+        setMobileSearchMounted(true);
+        requestAnimationFrame(() => setMobileSearchVisible(true));
+    };
+
+    const closeSearch = () => {
+        setMobileSearchVisible(false);
+        window.setTimeout(() => setMobileSearchMounted(false), 200);
+    };
 
     // A submitted search navigates; never leave the field stuck open after it
     useEffect(() => {
-        setMobileSearchOpen(false);
+        closeSearch();
     }, [router.asPath]);
 
     // The inline field only exists below md — drop it when crossing the breakpoint
     useEffect(() => {
         const mq = window.matchMedia('(min-width: 768px)');
         const onChange = () => {
-            if (mq.matches) setMobileSearchOpen(false);
+            if (mq.matches) closeSearch();
         };
         mq.addEventListener('change', onChange);
         return () => mq.removeEventListener('change', onChange);
     }, []);
 
     useEffect(() => {
-        if (!mobileSearchOpen) return;
+        if (!mobileSearchMounted) return;
         const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') setMobileSearchOpen(false);
+            if (e.key === 'Escape') closeSearch();
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [mobileSearchOpen]);
+    }, [mobileSearchMounted]);
+
+    // Return keyboard focus to the search icon once the field unmounts,
+    // so keyboard and screen-reader users keep their place after closing.
+    useEffect(() => {
+        if (mobileSearchMounted || !restoreSearchFocusRef.current) return;
+        restoreSearchFocusRef.current = false;
+        searchIconRef.current?.focus();
+    }, [mobileSearchMounted]);
 
     return (
         <header className="navbar fixed top-0 left-0 right-0 z-40 transition-all duration-300">
             <div className="flex h-14 lg:h-20 items-center gap-2 px-4">
-                {mobileSearchOpen ? (
-                    <div className="flex flex-1 items-center gap-1 min-w-0">
+                {mobileSearchMounted ? (
+                    <div
+                        className={`flex flex-1 items-center gap-1 min-w-0 transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none ${
+                            mobileSearchVisible
+                                ? 'opacity-100 translate-x-0'
+                                : 'opacity-0 translate-x-4'
+                        }`}
+                    >
                         <button
                             type="button"
-                            onClick={() => setMobileSearchOpen(false)}
+                            onClick={closeSearch}
                             aria-label="Close search"
                             className="h-10 w-10 shrink-0 inline-flex items-center justify-center rounded-full text-primary transition-colors duration-200 hover:bg-scheme-b-bg/40"
                         >
@@ -77,7 +107,7 @@ export default function TopBar() {
                             onClick={toggleExpanded}
                             aria-label={expanded ? 'Collapse sidebar' : 'Expand sidebar'}
                             aria-expanded={expanded}
-                            className="hidden lg:inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-secondary-dark/40 bg-scheme-c-bg/40 text-primary transition-all duration-200 hover:bg-scheme-b-bg/60"
+                            className="hidden lg:inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-primary transition-colors duration-200 hover:bg-scheme-b-bg/60"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -99,7 +129,7 @@ export default function TopBar() {
                             type="button"
                             onClick={openDrawer}
                             aria-label="Open menu"
-                            className="lg:hidden inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-secondary-dark/40 bg-scheme-c-bg/40 text-primary transition-all duration-200 hover:bg-scheme-b-bg/60"
+                            className="lg:hidden inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-primary transition-colors duration-200 hover:bg-scheme-b-bg/60"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -150,10 +180,11 @@ export default function TopBar() {
                             {/* Phones: expand the search field in place */}
                             <button
                                 type="button"
-                                onClick={() => setMobileSearchOpen(true)}
+                                ref={searchIconRef}
+                                onClick={openSearch}
                                 aria-label="Search"
-                                aria-expanded={mobileSearchOpen}
-                                className="md:hidden inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-secondary-dark/40 bg-scheme-c-bg/40 text-primary transition-all duration-200 hover:bg-scheme-b-bg/60"
+                                aria-expanded={mobileSearchMounted}
+                                className="md:hidden inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-primary transition-colors duration-200 hover:bg-scheme-b-bg/60 motion-safe:animate-[atp-fade-in_180ms_ease-out]"
                             >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"

@@ -5,7 +5,7 @@
  */
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import config from '@/config';
 import { useSidebarState } from '@/contexts/SidebarContext';
 import UnifiedSearchBar from './UnifiedSearchBar';
@@ -235,6 +235,27 @@ function NavLinks({
 
 export default function SidebarNav() {
     const { expanded, drawerOpen, closeDrawer } = useSidebarState();
+    const [drawerMounted, setDrawerMounted] = useState(drawerOpen);
+    const [drawerVisible, setDrawerVisible] = useState(drawerOpen);
+    const closeRef = useRef<HTMLButtonElement>(null);
+
+    // Keep the drawer mounted through its exit transition: mount + next-frame
+    // flip in, play the exit on close, unmount once it is off-screen.
+    useEffect(() => {
+        if (drawerOpen) {
+            setDrawerMounted(true);
+            const frame = requestAnimationFrame(() => setDrawerVisible(true));
+            return () => cancelAnimationFrame(frame);
+        }
+        setDrawerVisible(false);
+        const timer = window.setTimeout(() => setDrawerMounted(false), 220);
+        return () => window.clearTimeout(timer);
+    }, [drawerOpen]);
+
+    // Move focus into the dialog when it opens
+    useEffect(() => {
+        if (drawerMounted && drawerVisible) closeRef.current?.focus();
+    }, [drawerMounted, drawerVisible]);
 
     // Close the mobile drawer on Escape (route-change closing is handled
     // in SidebarContext by comparing the path the drawer was opened on)
@@ -260,22 +281,27 @@ export default function SidebarNav() {
             </aside>
 
             {/* Mobile drawer */}
-            {drawerOpen && (
+            {drawerMounted && (
                 <div className="lg:hidden fixed inset-0 z-[60]">
                     <button
                         type="button"
-                        className="absolute inset-0 bg-black/60"
+                        className={`absolute inset-0 bg-black/60 transition-opacity duration-200 ease-out motion-reduce:transition-none ${
+                            drawerVisible ? 'opacity-100' : 'opacity-0'
+                        }`}
                         aria-label="Close menu"
                         onClick={closeDrawer}
                     />
                     <div
-                        className="absolute left-0 top-0 bottom-0 w-72 flex flex-col bg-scheme-e-bg p-4 shadow-2xl"
+                        className={`absolute left-0 top-0 bottom-0 w-72 flex flex-col bg-scheme-e-bg p-4 shadow-2xl transition-transform duration-200 ease-out motion-reduce:transition-none ${
+                            drawerVisible ? 'translate-x-0' : '-translate-x-full'
+                        }`}
                         role="dialog"
                         aria-modal="true"
                         aria-label="Menu"
                     >
                         <div className="mb-2 flex justify-end shrink-0">
                             <button
+                                ref={closeRef}
                                 type="button"
                                 onClick={closeDrawer}
                                 aria-label="Close menu"
