@@ -49,4 +49,5 @@ Waggoner_verses
 
 be/data
 subtitles_corpus
-fts/target.playwright-mcp/
+fts/target
+.playwright-mcp/
