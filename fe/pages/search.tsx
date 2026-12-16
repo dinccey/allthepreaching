@@ -220,14 +220,13 @@ export default function SearchPage() {
 
     // --- Shared video grid renderer ---
     const VideoGrid = ({ videos }: { videos: any[] }) => (
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-4">
             {videos.map((video: any) => (
                 <div key={video.id}>
                     <div className="md:hidden">
                         <CompactVideoCard
                             id={video.id}
                             title={video.vid_title || video.name}
-                            preacher={video.vid_preacher}
                             date={video.date}
                             thumbnail={video.thumbnail_stream_url || video.thumb_url}
                             views={video.clicks}
@@ -240,7 +239,6 @@ export default function SearchPage() {
                         <VideoCard
                             id={video.id}
                             title={video.vid_title || video.name}
-                            preacher={video.vid_preacher}
                             date={video.date}
                             thumbnail={video.thumbnail_stream_url || video.thumb_url}
                             views={video.clicks}
@@ -399,7 +397,7 @@ export default function SearchPage() {
                 )}
 
                 {isLoading ? (
-                    <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-4">
                         {[...Array(8)].map((_, i) => (
                             <div key={i} className="card animate-pulse">
                                 <div className="aspect-video bg-gray-300 dark:bg-gray-600 rounded-lg mb-3"></div>

@@ -6,7 +6,6 @@ import { resolveMediaUrl } from '@/lib/media';
 interface CompactVideoCardProps {
     id: number;
     title: string;
-    preacher: string;
     date: string;
     thumbnail?: string;
     views?: number;
@@ -36,7 +35,6 @@ const formatDuration = (minutes?: number | string) => {
 export default function CompactVideoCard({
     id,
     title,
-    preacher,
     date,
     thumbnail,
     views,
@@ -89,7 +87,7 @@ export default function CompactVideoCard({
     return (
         <Link
             href={`/video/${id}`}
-            className="flex gap-3 rounded-xl border border-transparent hover:border-secondary-dark/40 hover:bg-scheme-b-bg/40 transition-colors p-3"
+            className="flex gap-3 rounded-xl border border-transparent hover:border-secondary-dark/40 hover:bg-scheme-b-bg/40 transition-colors p-2"
         >
             <div className="relative flex-shrink-0 w-32 aspect-video rounded-lg overflow-hidden bg-scheme-c-bg/40">
                 <img

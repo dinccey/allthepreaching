@@ -285,7 +285,6 @@ export default function Home() {
                                         <VideoCard
                                             id={video.id}
                                             title={video.vid_title || video.name}
-                                            preacher={video.vid_preacher}
                                             date={video.date}
                                             thumbnail={video.thumbnail_stream_url || video.thumb_url}
                                             views={video.clicks}

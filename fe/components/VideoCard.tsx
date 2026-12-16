@@ -9,7 +9,6 @@ import { resolveMediaUrl } from '@/lib/media';
 interface VideoCardProps {
     id: number;
     title: string;
-    preacher: string;
     date: string;
     thumbnail?: string;
     views?: number;
@@ -22,7 +21,6 @@ interface VideoCardProps {
 export default function VideoCard({
     id,
     title,
-    preacher,
     date,
     thumbnail,
     views,
@@ -95,7 +93,7 @@ export default function VideoCard({
     };
 
     return (
-        <article className="video-card group relative flex h-full flex-col rounded-xl border border-transparent p-3 transition-colors duration-200 hover:border-secondary-dark/40 hover:bg-scheme-b-bg/40">
+        <article className="video-card group relative flex h-full flex-col rounded-xl border border-transparent p-2 transition-colors duration-200 hover:border-secondary-dark/40 hover:bg-scheme-b-bg/40">
             <div
                 role="link"
                 tabIndex={0}

@@ -664,7 +664,7 @@ export default function VideosPage() {
 
                 {/* Videos Grid */}
                 {isLoading ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-4">
                         {[...Array(20)].map((_, i) => (
                             <div key={i} className="card animate-pulse">
                                 <div className="aspect-video bg-scheme-c-bg/50 rounded-lg mb-3"></div>
@@ -675,7 +675,7 @@ export default function VideosPage() {
                     </div>
                 ) : (
                     <>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-4">
                             {videos.map((video: any, index: number) => (
                                 <div
                                     key={video.id}
@@ -686,7 +686,6 @@ export default function VideosPage() {
                                         <CompactVideoCard
                                             id={video.id}
                                             title={video.vid_title || video.name}
-                                            preacher={video.vid_preacher}
                                             date={video.date}
                                             thumbnail={video.thumbnail_stream_url || video.thumb_url}
                                             views={video.clicks}
@@ -700,7 +699,6 @@ export default function VideosPage() {
                                         <VideoCard
                                             id={video.id}
                                             title={video.vid_title || video.name}
-                                            preacher={video.vid_preacher}
                                             date={video.date}
                                             thumbnail={video.thumbnail_stream_url || video.thumb_url}
                                             views={video.clicks}
